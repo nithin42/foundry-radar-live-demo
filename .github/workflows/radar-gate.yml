@@ -1,0 +1,26 @@
+name: Foundry Toolbox Radar Gate
+
+on:
+  push:
+    branches:
+      - main
+      - "demo/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  radar-audit:
+    name: Audit Toolbox Governance
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Foundry Toolbox Radar
+        uses: nithin42/Foundry-Toolbox-Radar-Lab@v0.2.0
+        with:
+          config: toolbox.yaml
+          strict: "false"
+          json: "false"

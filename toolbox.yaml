@@ -1,0 +1,33 @@
+# Customer Operations Agent — Microsoft Foundry Toolbox Manifest
+# Clean baseline configuration (0 Radar findings, Exit 0).
+# For the live demo, flip `require_approval: false` on `update_shipping_address`
+# or paste a sample secret/prompt-injection string and push to trigger the PR gate.
+
+version: "1.0"
+toolbox: customer-ops-toolbox
+
+tools:
+  - name: read_order_status
+    description: Fetch real-time order shipping status and tracking metadata for a given order ID.
+    target: https://orders-mcp.contoso.internal/mcp
+    authType: AgenticIdentityToken
+    scopes:
+      - api://orders-mcp-server/Orders.Read
+    require_approval: false
+
+  - name: search_support_docs
+    description: Query internal product documentation and troubleshooting guides in Azure AI Search.
+    target: https://contoso-search.search.windows.net
+    authType: OAuth2
+    scopes:
+      - https://search.azure.com/indexes.read
+    require_approval: false
+
+  - name: update_shipping_address
+    description: Update the destination shipping address for an unshipped customer order.
+    target: https://orders-mcp.contoso.internal/mcp
+    authType: UserEntraToken
+    audience: api://orders-mcp-server
+    scopes:
+      - api://orders-mcp-server/Orders.Write
+    require_approval: true

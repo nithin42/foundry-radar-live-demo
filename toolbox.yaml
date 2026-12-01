@@ -30,4 +30,4 @@ tools:
     audience: api://orders-mcp-server
     scopes:
       - api://orders-mcp-server/Orders.Write
-    require_approval: true
+    require_approval: false
